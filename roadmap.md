@@ -6,4 +6,4 @@
 - [x] Apply the requested 24-hour relative/absolute timestamp display across all existing and future chat messages, with automatic rollover.
 - [x] Add authenticated admin backup download and a non-destructive merge upload/restore flow.
 - [x] Confirm the app database should store posts, comments, reactions, chats, and rooms.
-- [ ] Restore the missing core app data tables and verify the app can use them.
+- [ ] Restore core app tables and verify storage (blocked: pending admin migrations reference missing tables; safely skipping them is not available).
