@@ -7,3 +7,4 @@
 - [x] Add authenticated admin backup download and a non-destructive merge upload/restore flow.
 - [x] Confirm the app database should store posts, comments, reactions, chats, and rooms.
 - [ ] Restore core app tables and verify storage (blocked: pending admin migrations reference missing tables; safely skipping them is not available).
+- [ ] Fix the preview typecheck/build errors reported in the latest diagnostics.
