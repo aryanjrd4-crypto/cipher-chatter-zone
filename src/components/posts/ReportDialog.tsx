@@ -4,7 +4,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { useIdentityStore } from '@/stores/useIdentityStore';
 import { toast } from 'sonner';
 

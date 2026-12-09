@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { CipherAvatar } from './CipherAvatar';

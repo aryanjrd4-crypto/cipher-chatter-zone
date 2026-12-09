@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { useIdentityStore } from '@/stores/useIdentityStore';
 
 const STALE_MS = 20000; // user considered offline after 20s of no heartbeat

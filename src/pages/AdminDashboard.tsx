@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { AdminLoginDialog } from '@/components/admin/AdminLoginDialog';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { toast } from 'sonner';
 
 type AdminPost = { id: string; title: string; anonymous_id: string; created_at: string; view_count: number };
@@ -70,7 +70,8 @@ export default function AdminDashboard() {
     queryFn: async () => {
       const { data, error } = await supabase.rpc('get_admin_analytics_summary');
       if (error) throw error;
-      return data?.[0] ?? { total_posts: 0, total_views: 0, total_site_visits: 0, visits_24h: 0, unique_visitors: 0 };
+      const summaryRow = data && data.length > 0 ? data[0] : null;
+      return summaryRow ?? { total_posts: 0, total_views: 0, total_site_visits: 0, visits_24h: 0, unique_visitors: 0 };
     }, enabled: isAdmin, refetchInterval: 30_000,
   });
   const { data: posts = [], isLoading: postsLoading } = useQuery({

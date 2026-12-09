@@ -13,7 +13,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { AnonAvatar } from '@/components/chat/AnonAvatar';
 import { useIdentityStore } from '@/stores/useIdentityStore';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { toast } from 'sonner';
 
 interface AppSidebarProps {

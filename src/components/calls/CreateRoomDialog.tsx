@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { useIdentityStore } from '@/stores/useIdentityStore';
 import { toast } from 'sonner';
 
@@ -85,6 +85,7 @@ export function CreateRoomDialog({ kind, open, onOpenChange }: Props) {
 
       const { data, error } = await supabase.from(table).insert(payload).select('id').single();
       if (error) throw error;
+      if (!data) throw new Error('Room creation returned no identifier.');
 
       if (inviteCode) {
         // Show the code to host before navigating

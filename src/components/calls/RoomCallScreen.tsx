@@ -27,7 +27,7 @@ import { CipherCodeModal } from '@/components/calls/CipherCodeModal';
 import { HostPanel } from '@/components/calls/HostPanel';
 import { useIdentityStore } from '@/stores/useIdentityStore';
 import { useLiveKitToken } from '@/hooks/useLiveKitToken';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -194,6 +194,7 @@ function CallShell({ kind, roomMeta, onLeave, isHost }: { kind: Kind; roomMeta: 
     refetchInterval: 5000,
     enabled: isHost,
   });
+  const liveRoomMeta = liveRoom ?? { room_type: null, invite_code: null, is_locked: null };
 
   useEffect(() => {
     const start = Date.now();
@@ -468,9 +469,9 @@ function CallShell({ kind, roomMeta, onLeave, isHost }: { kind: Kind; roomMeta: 
           open={hostPanelOpen}
           onOpenChange={setHostPanelOpen}
           roomId={roomMeta.id}
-          roomType={liveRoom?.room_type ?? roomMeta.room_type ?? 'standard'}
-          inviteCode={liveRoom?.invite_code ?? roomMeta.invite_code ?? null}
-          isLocked={liveRoom?.is_locked ?? roomMeta.is_locked ?? false}
+          roomType={liveRoomMeta.room_type ?? roomMeta.room_type ?? 'standard'}
+          inviteCode={liveRoomMeta.invite_code ?? roomMeta.invite_code ?? null}
+          isLocked={liveRoomMeta.is_locked ?? roomMeta.is_locked ?? false}
           participants={participants.map((p) => ({
             identity: p.identity,
             isMicrophoneEnabled: p.isMicrophoneEnabled,

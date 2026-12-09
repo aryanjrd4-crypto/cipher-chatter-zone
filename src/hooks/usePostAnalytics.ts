@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 
 export function usePostAnalytics(postId: string | undefined) {
   return useQuery({
@@ -15,7 +15,8 @@ export function usePostAnalytics(postId: string | undefined) {
       if (analyticsRes.error) throw analyticsRes.error;
       if (sharesRes.error) throw sharesRes.error;
       if (viewsTimeRes.error) throw viewsTimeRes.error;
-      const analytics = analyticsRes.data?.[0];
+      const analyticsRows = analyticsRes.data ?? [];
+      const analytics = analyticsRows[0] ?? null;
       const shares = sharesRes.data || [];
       const chartData = (viewsTimeRes.data || []).map((row) => ({ date: row.view_date, views: Number(row.views) }));
 
