@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useIdentityStore } from '@/stores/useIdentityStore';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { ArrowLeft, Send, Lock, Image as ImageIcon, X } from 'lucide-react';

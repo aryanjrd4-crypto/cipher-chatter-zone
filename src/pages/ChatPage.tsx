@@ -7,7 +7,7 @@ import { ChatRoomSidebar } from '@/components/chat/ChatRoomSidebar';
 import { TypingIndicator } from '@/components/chat/TypingIndicator';
 import { ChatInput } from '@/components/chat/ChatInput';
 import { ChatEmptyState } from '@/components/chat/ChatEmptyState';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { useIdentityStore } from '@/stores/useIdentityStore';
 import { usePreferencesStore, playBlip } from '@/stores/usePreferencesStore';
 import { useRoomPresence } from '@/hooks/useRoomPresence';

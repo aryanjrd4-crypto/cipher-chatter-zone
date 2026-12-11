@@ -12,7 +12,7 @@ import { PostAnalytics } from '@/components/posts/PostAnalytics';
 import { AnonAvatar } from '@/components/chat/AnonAvatar';
 import { ReactionPicker } from '@/components/reactions/ReactionPicker';
 import { ReactionBar } from '@/components/reactions/ReactionBar';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { useIdentityStore } from '@/stores/useIdentityStore';
 import { useVote } from '@/hooks/useVote';
 import { useReactions } from '@/hooks/useReactions';

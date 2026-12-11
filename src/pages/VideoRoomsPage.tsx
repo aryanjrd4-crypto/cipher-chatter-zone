@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { CreateRoomDialog } from '@/components/calls/CreateRoomDialog';
 import { Tilt3D } from '@/components/effects/Tilt3D';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 
 export default function VideoRoomsPage() {
   const [createOpen, setCreateOpen] = useState(false);

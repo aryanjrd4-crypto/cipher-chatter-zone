@@ -5,7 +5,7 @@ import { ArrowLeft, Eye, ThumbsUp, MessageCircle, Share2, FileText, TrendingUp }
 import { useNavigate, Link } from 'react-router-dom';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { appSupabase as supabase } from '@/integrations/supabase/app-client';
 import { useIdentityStore } from '@/stores/useIdentityStore';
 
 function StatCard({ icon: Icon, label, value, sub }: { icon: any; label: string; value: string | number; sub?: string }) {
@@ -39,7 +39,8 @@ export default function AnalyticsPage() {
       }
       viewResults.forEach(({ data, error }) => {
         if (error) throw error;
-        data?.forEach((view) => {
+        const viewRows = data ?? [];
+        viewRows.forEach((view) => {
           if (view.view_date in byDay) byDay[view.view_date] += Number(view.views);
         });
       });
